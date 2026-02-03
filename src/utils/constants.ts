@@ -246,26 +246,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ],
   },
   {
-    id: 6,
-    title: 'GBC (Goal Based Calculator)',
-    category: 'FinTech',
-    description:
-      'A goal-based financial planning calculator that helps users estimate returns, plan retirement goals, and visualize asset allocation.',
-    image: '/projects/gbc.png',
-    techStack: ['React.js', 'Chart.js', 'Tailwind CSS'],
-    liveUrl: 'https://gbc-ui.netlify.app/',
-    githubUrl: 'https://github.com/mihirzalavadiya/GBC',
-    keyFeatures: [
-      'Goal-based investment planning',
-      'Dynamic asset allocation visualization',
-      'Retirement and savings projections',
-      'Interactive charts and sliders',
-    ],
-    overview:
-      'GBC was built to simplify financial planning through an intuitive and data-driven interface. The focus was on real-time calculations, clean UI, and visual representation of investment goals and asset allocation to help users make informed financial decisions.',
-    gallery: ['/projects/gbc_1.png', '/projects/gbc_2.png'],
-  },
-  {
     id: 7,
     title: 'Typing Speed Test',
     category: 'Utility',
@@ -327,3 +307,24 @@ export const PROJECTS_DATA: ProjectItem[] = [
     gallery: ['/projects/cart_saver_1.png', '/projects/cart_saver_2.png'],
   },
 ];
+
+// {
+//   id: 6,
+//   title: 'GBC (Goal Based Calculator)',
+//   category: 'FinTech',
+//   description:
+//     'A goal-based financial planning calculator that helps users estimate returns, plan retirement goals, and visualize asset allocation.',
+//   image: '/projects/gbc.png',
+//   techStack: ['React.js', 'Chart.js', 'Tailwind CSS'],
+//   liveUrl: 'https://gbc-ui.netlify.app/',
+//   githubUrl: 'https://github.com/mihirzalavadiya/GBC',
+//   keyFeatures: [
+//     'Goal-based investment planning',
+//     'Dynamic asset allocation visualization',
+//     'Retirement and savings projections',
+//     'Interactive charts and sliders',
+//   ],
+//   overview:
+//     'GBC was built to simplify financial planning through an intuitive and data-driven interface. The focus was on real-time calculations, clean UI, and visual representation of investment goals and asset allocation to help users make informed financial decisions.',
+//   gallery: ['/projects/gbc_1.png', '/projects/gbc_2.png'],
+// },
