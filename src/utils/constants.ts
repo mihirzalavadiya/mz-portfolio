@@ -166,6 +166,43 @@ export const PROJECTS_DATA: ProjectItem[] = [
   },
   {
     id: 3,
+    title: 'Frontend System Design Playground',
+    category: 'Tech',
+    description:
+      'A browser-based tool that helps developers practice, visualize, and simulate frontend system design the kind of problems asked in interviews at companies like Swiggy, Netflix, Google, Amazon. Instead of drawing boxes on a whiteboard, you build the architecture interactively in the browser.',
+    image: '/projects/fsdp.png',
+    techStack: [
+      'Next.js',
+      'TypeScript',
+      'Zustand',
+      'Tailwind CSS',
+      '@dnd-kit',
+      'IndexedDB',
+      'react-syntax-highlighter',
+    ],
+    liveUrl: 'https://frontend-system-design-playground.vercel.app/',
+    githubUrl:
+      'https://github.com/mihirzalavadiya/frontend-system-design-playground',
+    keyFeatures: [
+      'Visual component tree builder with drag & drop reordering',
+      'Props and local state editor for each component',
+      'Global state visualizer with auto prop drilling detection',
+      'Simulated performance analyzer with score out of 100',
+      'Auto-generates real React + TypeScript code from your design',
+      'Save designs to IndexedDB, export/import as JSON',
+      'Pre-built templates Swiggy, Netflix, Chat App',
+    ],
+
+    overview:
+      'Frontend System Design Playground is a browser-based tool built for developers who want to go beyond whiteboard diagrams when practicing system design interviews. It lets you interactively define problems with scale metrics, build component hierarchies like React DevTools, map out global and local state, and instantly see performance warnings all in one place. The tool runs entirely in the browser with no backend, uses IndexedDB for persistence, and generates actual usable React + TypeScript code from your architecture. Built to bridge the gap between theory and real frontend thinking.',
+    gallery: [
+      '/projects/fsdp_1.png',
+      '/projects/fsdp_2.png',
+      '/projects/fsdp_3.png',
+    ],
+  },
+  {
+    id: 4,
     title: 'Snack Spire',
     category: 'Food',
     description:
@@ -184,7 +221,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'Snack Spire was built to master the fundamentals of React.js. The main challenge was to create a smooth, lag-free food ordering interface without using complex state management libraries like Redux initially. I focused on prop-drilling and Context API to manage the cart state efficiently. The result is a lightning-fast application that offers a seamless user experience across all devices.',
   },
   {
-    id: 4,
+    id: 5,
     title: 'ViewTube',
     category: 'Entertainment',
     description:
@@ -208,7 +245,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ],
   },
   {
-    id: 5,
+    id: 6,
     title: 'DevToolBox',
     category: 'Developer Productivity Suite',
     description:
