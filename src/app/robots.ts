@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = 'https://mihirzalavadiya.vercel.app/';
+  const baseUrl = 'https://mihirzalavadiya.vercel.app';
 
   return {
     rules: {

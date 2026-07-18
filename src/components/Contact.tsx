@@ -1,7 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, Variants } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { SITE_CONFIG } from '@/content/site';
+
+const inputBase =
+  'bg-white/[0.03] border rounded-[11px] px-3.5 py-3 text-white text-[14.5px] outline-none transition-colors placeholder:text-white/30 focus:border-primary';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -10,30 +14,28 @@ const Contact = () => {
     subject: '',
     message: '',
   });
-
   const [errors, setErrors] = useState({
     name: false,
     email: false,
     subject: false,
     message: false,
   });
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState<
+    'idle' | 'submitting' | 'success' | 'error'
+  >('idle');
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
-
     if (errors[name as keyof typeof errors]) {
       setErrors({ ...errors, [name]: false });
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
 
     const newErrors = {
       name: !formData.name.trim(),
@@ -41,323 +43,187 @@ const Contact = () => {
       subject: !formData.subject.trim(),
       message: !formData.message.trim(),
     };
-
-    if (Object.values(newErrors).some((error) => error)) {
+    if (Object.values(newErrors).some(Boolean)) {
       setErrors(newErrors);
-      setIsSubmitting(false);
       return;
     }
 
-    const subjectEncoded = encodeURIComponent(formData.subject);
-    const bodyEncoded = encodeURIComponent(
-      `Hi Mihir,\n\nMy name is ${formData.name}.\nEmail: ${formData.email}\n\n${formData.message}`
-    );
+    setStatus('submitting');
+    const endpoint = SITE_CONFIG.contactFormEndpoint;
 
-    window.location.href = `mailto:mihirzalavadiya1@gmail.com?subject=${subjectEncoded}&body=${bodyEncoded}`;
+    if (!endpoint) {
+      const subjectEncoded = encodeURIComponent(formData.subject);
+      const bodyEncoded = encodeURIComponent(
+        `Hi Mihir,\n\nMy name is ${formData.name}.\nEmail: ${formData.email}\n\n${formData.message}`
+      );
+      window.location.href = `mailto:mihirzalavadiya1@gmail.com?subject=${subjectEncoded}&body=${bodyEncoded}`;
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      setStatus('idle');
+      return;
+    }
 
-    setFormData({ name: '', email: '', subject: '', message: '' });
-    setIsSubmitting(false);
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      if (res.ok) {
+        setFormData({ name: '', email: '', subject: '', message: '' });
+        setStatus('success');
+      } else {
+        setStatus('error');
+      }
+    } catch {
+      setStatus('error');
+    }
   };
 
-  const fadeInUp: Variants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-  };
+  const fieldBorder = (hasError: boolean) =>
+    hasError ? 'border-red-500' : 'border-white/[0.12]';
 
   return (
-    <section
-      id="contact"
-      className="relative py-24 bg-zinc-50 dark:bg-black overflow-hidden"
-    >
-      {/* Background Pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-
-      {/* Floating Icons (Optional - Keep for decoration) */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{
-          y: [0, -30, 0],
-          rotate: [0, 10, 0],
-          opacity: [0.05, 0.1, 0.05],
-        }}
-        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-10 right-10 md:top-20 md:right-20 text-[10rem] md:text-[15rem] font-black font-mono text-primary select-none pointer-events-none z-0 leading-none"
+    <section id="contact" className="py-24 pb-15">
+      <motion.p
+        initial={{ opacity: 0, y: 26 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.75, ease: [0.2, 0.7, 0.2, 1] }}
+        className="font-mono text-[13px] text-primary tracking-[0.12em] mb-4"
       >
-        @
-      </motion.div>
+        04 &mdash; GET IN TOUCH
+      </motion.p>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{
-          y: [0, 40, 0],
-          x: [0, 20, 0],
-          rotate: [0, -10, 0],
-          opacity: [0.05, 0.1, 0.05],
-        }}
-        transition={{
-          duration: 12,
-          repeat: Infinity,
-          ease: 'easeInOut',
-          delay: 2,
-        }}
-        className="absolute bottom-20 -left-10 md:bottom-40 md:left-10 text-zinc-500 dark:text-zinc-800 select-none pointer-events-none z-0"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          className="w-[10rem] h-[10rem] md:w-[18rem] md:h-[18rem]"
-        >
-          <path d="M3.478 2.405a.75.75 0 00-.926.94l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.405z" />
-        </svg>
-      </motion.div>
-
-      <div className="container mx-auto px-6 relative z-10">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeInUp}
-          className="text-center mb-16"
-        >
-          <h2 className="inline-block text-sm font-bold font-sans uppercase tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-md mb-4">
-            Get in Touch
+      <div className="grid md:grid-cols-[0.9fr_1.1fr] gap-14 items-start">
+        {/* Left */}
+        <div>
+          <h2 className="font-display font-bold text-[clamp(32px,3.6vw,48px)] leading-[1.08] tracking-[-0.02em] mb-5.5">
+            Let&apos;s build something together.
           </h2>
-          <h3 className="text-3xl md:text-5xl font-outfit font-bold text-zinc-900 dark:text-zinc-100">
-            Let&apos;s Work Together
-          </h3>
-          <p className="mt-4 text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl mx-auto">
-            Have a project in mind or want to discuss modern web technologies?
-            Send me a message and I&apos;ll get back to you.
+          <p className="text-[16.5px] leading-[1.65] text-white/60 mb-9 max-w-[400px]">
+            Have a project in mind or want to talk modern web tech? Drop a
+            message and I&apos;ll get back to you.
           </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-6xl mx-auto items-start">
-          {/* LEFT SIDE: Contact Info Card (Experience Style) */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="lg:col-span-5"
-          >
-            {/* 👇 Card Container (Copied styles from Experience) */}
-            <div className="relative h-full p-8 rounded-3xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800 shadow-xl hover:shadow-2xl transition-shadow duration-300 group">
-              {/* 👇 Decorative Gradient on Hover */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
-
-              {/* Content (Z-10 to stay above gradient) */}
-              <div className="relative z-10 space-y-8">
-                {/* Email Block */}
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      strokeWidth={1.5}
-                      stroke="currentColor"
-                      className="w-6 h-6"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-bold font-outfit text-zinc-900 dark:text-white mb-1">
-                      Email Me
-                    </h4>
-                    <a
-                      href="mailto:mihirzalavadiya1@gmail.com"
-                      className="text-zinc-600 dark:text-zinc-400 hover:text-primary transition-colors break-all"
-                    >
-                      mihirzalavadiya1@gmail.com
-                    </a>
-                  </div>
-                </div>
-
-                {/* Location Block */}
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      strokeWidth={1.5}
-                      stroke="currentColor"
-                      className="w-6 h-6"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"
-                      />
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-bold font-outfit text-zinc-900 dark:text-white mb-1">
-                      Location
-                    </h4>
-                    <p className="text-zinc-600 dark:text-zinc-400">
-                      Bangalore, India
-                    </p>
-                  </div>
-                </div>
-
-                <div className="pt-8 border-t border-zinc-200 dark:border-zinc-800">
-                  <div className="flex items-center gap-3">
-                    <span className="relative flex h-3 w-3">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-                    </span>
-                    <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                      Available for freelance projects
-                    </span>
-                  </div>
-                </div>
-              </div>
+          <div className="flex flex-col gap-4.5">
+            <a
+              href="mailto:mihirzalavadiya1@gmail.com"
+              className="flex items-center gap-3.5 group"
+            >
+              <span className="w-11 h-11 rounded-xl border border-white/[0.12] grid place-items-center text-lg group-hover:border-primary/50 transition-colors">
+                &#9993;
+              </span>
+              <span>
+                <span className="block text-[12.5px] text-white/45">
+                  Email me
+                </span>
+                <span className="text-[15.5px] font-semibold text-white break-all">
+                  mihirzalavadiya1@gmail.com
+                </span>
+              </span>
+            </a>
+            <div className="flex items-center gap-3.5">
+              <span className="w-11 h-11 rounded-xl border border-white/[0.12] grid place-items-center text-lg">
+                &#9906;
+              </span>
+              <span>
+                <span className="block text-[12.5px] text-white/45">
+                  Location
+                </span>
+                <span className="text-[15.5px] font-semibold text-white">
+                  Bangalore, India
+                </span>
+              </span>
             </div>
-          </motion.div>
+          </div>
+        </div>
 
-          {/* RIGHT SIDE: Form Card (Experience Style) */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="lg:col-span-7"
-          >
-            {/* 👇 Card Container (Copied styles from Experience) */}
-            <div className="relative h-full p-8 md:p-10 rounded-3xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800 shadow-xl hover:shadow-2xl transition-shadow duration-300 group">
-              {/* 👇 Decorative Gradient on Hover */}
-              <div className="absolute inset-0 bg-gradient-to-bl from-primary/10 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
-
-              {/* Content (Z-10) */}
-              <form onSubmit={handleSubmit} className="relative z-10">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                  <div>
-                    <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">
-                      Your Name
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="John Doe"
-                      className={`w-full px-4 py-3 rounded-xl bg-white dark:bg-zinc-950/50 border ${
-                        errors.name
-                          ? 'border-red-500'
-                          : 'border-zinc-200 dark:border-zinc-700'
-                      } focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all`}
-                    />
-                    {errors.name && (
-                      <span className="text-xs text-red-500 mt-1">
-                        Name is required
-                      </span>
-                    )}
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">
-                      Your Email
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="john@example.com"
-                      className={`w-full px-4 py-3 rounded-xl bg-white dark:bg-zinc-950/50 border ${
-                        errors.email
-                          ? 'border-red-500'
-                          : 'border-zinc-200 dark:border-zinc-700'
-                      } focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all`}
-                    />
-                    {errors.email && (
-                      <span className="text-xs text-red-500 mt-1">
-                        Email is required
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <div className="mb-6">
-                  <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">
-                    Subject
-                  </label>
+        {/* Right — form */}
+        <div className="border border-white/[0.09] rounded-[20px] p-7 md:p-[30px] bg-white/[0.02]">
+          {status === 'success' ? (
+            <div className="flex flex-col items-center justify-center text-center py-14 min-h-[380px]">
+              <div className="w-16 h-16 rounded-full bg-[#7cf5b0]/10 grid place-items-center mb-6 text-3xl text-[#7cf5b0]">
+                &#10003;
+              </div>
+              <h3 className="font-display text-2xl font-bold text-white mb-2">
+                Message Sent!
+              </h3>
+              <p className="text-white/60 max-w-sm">
+                Thanks for reaching out. I&apos;ll get back to you as soon as
+                possible.
+              </p>
+              <button
+                onClick={() => setStatus('idle')}
+                className="mt-8 px-6 py-3 rounded-xl border border-white/[0.15] font-semibold text-white hover:border-primary transition-colors"
+              >
+                Send another message
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-2">
+                  <label className="text-[13px] text-white/60">Your Name</label>
                   <input
                     type="text"
-                    name="subject"
-                    value={formData.subject}
+                    name="name"
+                    value={formData.name}
                     onChange={handleChange}
-                    placeholder="Project Discussion"
-                    className={`w-full px-4 py-3 rounded-xl bg-white dark:bg-zinc-950/50 border ${
-                      errors.subject
-                        ? 'border-red-500'
-                        : 'border-zinc-200 dark:border-zinc-700'
-                    } focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all`}
+                    placeholder="Jane Doe"
+                    className={`${inputBase} ${fieldBorder(errors.name)}`}
                   />
-                  {errors.subject && (
-                    <span className="text-xs text-red-500 mt-1">
-                      Subject is required
-                    </span>
-                  )}
                 </div>
-
-                <div className="mb-8">
-                  <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">
-                    Message
-                  </label>
-                  <textarea
-                    rows={4}
-                    name="message"
-                    value={formData.message}
+                <div className="flex flex-col gap-2">
+                  <label className="text-[13px] text-white/60">Your Email</label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
                     onChange={handleChange}
-                    placeholder="Tell me about your project..."
-                    className={`w-full px-4 py-3 rounded-xl bg-white dark:bg-zinc-950/50 border ${
-                      errors.message
-                        ? 'border-red-500'
-                        : 'border-zinc-200 dark:border-zinc-700'
-                    } focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none`}
-                  ></textarea>
-                  {errors.message && (
-                    <span className="text-xs text-red-500 mt-1">
-                      Message is required
-                    </span>
-                  )}
+                    placeholder="jane@mail.com"
+                    className={`${inputBase} ${fieldBorder(errors.email)}`}
+                  />
                 </div>
+              </div>
+              <div className="flex flex-col gap-2">
+                <label className="text-[13px] text-white/60">Subject</label>
+                <input
+                  type="text"
+                  name="subject"
+                  value={formData.subject}
+                  onChange={handleChange}
+                  placeholder="Let's collaborate"
+                  className={`${inputBase} ${fieldBorder(errors.subject)}`}
+                />
+              </div>
+              <div className="flex flex-col gap-2">
+                <label className="text-[13px] text-white/60">Message</label>
+                <textarea
+                  rows={4}
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder="Tell me about your project..."
+                  className={`${inputBase} resize-y ${fieldBorder(
+                    errors.message
+                  )}`}
+                />
+              </div>
 
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full py-4 bg-primary hover:bg-primary/90 text-white font-bold rounded-xl shadow-lg shadow-primary/20 transition-all active:scale-95 flex items-center justify-center gap-2"
-                >
-                  <span>Send Message</span>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth={2}
-                    stroke="currentColor"
-                    className="w-5 h-5"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"
-                    />
-                  </svg>
-                </button>
-              </form>
-            </div>
-          </motion.div>
+              {status === 'error' && (
+                <p className="text-sm text-red-400 text-center">
+                  Kuch gadbad ho gayi. Please try again, ya seedhe email karein.
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={status === 'submitting'}
+                className="mt-1 bg-white text-[#0a0a0f] font-bold text-[15px] py-3.5 rounded-xl hover:bg-[#ded9ff] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                {status === 'submitting' ? 'Sending...' : 'Send Message'}
+              </button>
+            </form>
+          )}
         </div>
       </div>
     </section>

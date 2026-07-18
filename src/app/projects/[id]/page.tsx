@@ -1,34 +1,54 @@
-'use client';
-
-import React from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { PROJECTS_DATA } from '@/utils/constants';
 import ProjectDetailsView from '@/components/ProjectDetailsView';
 
-const ProjectPage = () => {
-  const params = useParams();
-  const router = useRouter();
+type PageProps = {
+  params: Promise<{ id: string }>;
+};
 
-  // 1. Find Project Logic
-  const projectId = Number(params.id);
-  const project = PROJECTS_DATA.find((p) => p.id === projectId);
+// Pre-render every project page at build time (SSG).
+export function generateStaticParams() {
+  return PROJECTS_DATA.map((project) => ({ id: String(project.id) }));
+}
 
-  // 2. Handle Not Found
+// Per-project SEO metadata (title, description, social share image).
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { id } = await params;
+  const project = PROJECTS_DATA.find((p) => p.id === Number(id));
+
   if (!project) {
-    return (
-      <div className="h-screen flex flex-col items-center justify-center bg-white dark:bg-black text-zinc-900 dark:text-white">
-        <h2 className="text-2xl font-bold mb-4">Project Not Found</h2>
-        <button
-          onClick={() => router.back()}
-          className="px-6 py-2 bg-primary text-white rounded-full hover:opacity-90 transition-opacity"
-        >
-          Go Back
-        </button>
-      </div>
-    );
+    return { title: 'Project Not Found | Mihir Zalavadiya' };
   }
 
-  // 3. Render the View Component
+  return {
+    title: `${project.title} | Mihir Zalavadiya`,
+    description: project.description,
+    openGraph: {
+      title: `${project.title} | Mihir Zalavadiya`,
+      description: project.description,
+      images: [{ url: project.image }],
+      type: 'article',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${project.title} | Mihir Zalavadiya`,
+      description: project.description,
+      images: [project.image],
+    },
+  };
+}
+
+const ProjectPage = async ({ params }: PageProps) => {
+  const { id } = await params;
+  const project = PROJECTS_DATA.find((p) => p.id === Number(id));
+
+  if (!project) {
+    notFound();
+  }
+
   return <ProjectDetailsView project={project} />;
 };
 
