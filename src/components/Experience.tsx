@@ -37,17 +37,32 @@ const Experience = () => {
                   {job.role}
                 </h3>
                 <ul className="flex flex-col gap-3">
-                  {job.description.map((point, j) => (
-                    <li
-                      key={j}
-                      className="flex gap-3 text-[15px] leading-[1.55] text-white/70"
-                    >
-                      <span className="text-primary shrink-0 mt-0.5">
-                        &#9656;
-                      </span>
-                      <span>{point}</span>
-                    </li>
-                  ))}
+                  {job.description.map((point, j) => {
+                    const [lead, ...rest] = point.split(' — ');
+                    const hasTitle = rest.length > 0;
+                    return (
+                      <li
+                        key={j}
+                        className="flex gap-3 text-[15px] leading-[1.55] text-white/70"
+                      >
+                        <span className="text-primary shrink-0 mt-0.5">
+                          &#9656;
+                        </span>
+                        <span>
+                          {hasTitle ? (
+                            <>
+                              <span className="font-semibold text-white">
+                                {lead}
+                              </span>
+                              {` — ${rest.join(' — ')}`}
+                            </>
+                          ) : (
+                            point
+                          )}
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </div>
