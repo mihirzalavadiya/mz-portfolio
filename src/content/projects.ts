@@ -19,7 +19,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     category: 'Tech',
     description:
       'A learning hub providing solutions to Namaste Dev problems, technical blogs, LeetCode explanations, and frontend project ideas.',
-    image: '/projects/namaste_tech.png',
+    image: '/projects/namste-tech-home.png',
     techStack: ['Next.js', 'JavaScript', 'Redux', 'CSS', 'Firebase'],
     liveUrl: 'https://namaste-tech.vercel.app/',
     githubUrl: 'https://github.com/mihirzalavadiya/namaste-tech',
@@ -32,9 +32,9 @@ export const PROJECTS_DATA: ProjectItem[] = [
     overview:
       'Namaste Tech was built as a centralized platform for frontend learners to practice, learn, and grow. The project focuses on clean UI, scalable architecture, and performance using Next.js, while organizing educational content in an easy-to-navigate format.',
     gallery: [
-      '/projects/namaste_tech_1.png',
-      '/projects/namaste_tech_2.png',
-      '/projects/namaste_tech_3.png',
+      '/projects/namste-tech-listing.png',
+      '/projects/namste-tech-search.png',
+      '/projects/namste-tech-detail.png',
     ],
   },
   {
