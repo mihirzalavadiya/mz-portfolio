@@ -14,6 +14,37 @@ export interface ProjectItem {
 
 export const PROJECTS_DATA: ProjectItem[] = [
   {
+    id: 10,
+    title: 'Bulk Kristal Upload',
+    category: 'FinTech',
+    description:
+      'An internal console for creating investment products in bulk from a CSV — a five-step wizard with real parsing, two-tier validation, per-record review, and whitelist matrices before publish.',
+    image: '/projects/bulk_upload.png',
+    techStack: ['Next.js', 'React', 'JavaScript', 'CSS Variables', 'Vitest'],
+    liveUrl: 'https://bulk-product-upload.vercel.app/',
+    githubUrl: 'https://github.com/mihirzalavadiya/bulk-product-upload',
+    keyFeatures: [
+      'Five-step wizard: upload → review → documents → whitelist → publish',
+      'Real CSV parsing (quoted fields, embedded commas/newlines, CRLF, BOM)',
+      'Two-tier validation — file-level rejects and per-row error/warning tiles',
+      'Per-product-type templates & allowed-values sheets with worked examples',
+      'Country × entity whitelist matrices and partner-code channels',
+      'No-flash light/dark theme with OS-aware switching',
+      'Fully accessible — focus rings, live-region announcements, reduced-motion',
+    ],
+    overview:
+      'Bulk Kristal Upload is an internal console that lets operations teams create investment products (Bonds, Managed Funds, Direct Funds) in bulk from a single CSV. It runs a real parsing-and-validation pipeline — handling quoted fields, embedded commas, CRLF and BOM — and enforces two tiers of checks (file-level and row-level) so a bad file is rejected before anything is imported. Every non-error record must be opened and marked reviewed before publishing. Built in Next.js with a theme-agnostic component layer, a no-flash light/dark switch, and 78 tests covering the parser, validator, CSV output, and a full wizard walkthrough.',
+    gallery: [
+      '/projects/bulk_upload_1.png',
+      '/projects/bulk_upload_2.png',
+      '/projects/bulk_upload_3.png',
+      '/projects/bulk_upload_4.png',
+      '/projects/bulk_upload_5.png',
+      '/projects/bulk_upload_6.png',
+      '/projects/bulk_upload_7.png',
+    ],
+  },
+  {
     id: 1,
     title: 'Namaste Tech',
     category: 'Tech',
