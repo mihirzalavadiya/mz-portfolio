@@ -6,7 +6,13 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
 import { NAV_LINKS, SITE_CONFIG } from '@/utils/constants';
 
-const NAV = NAV_LINKS.filter((link) => link.href !== '#home');
+const DESKTOP_NAV = [
+  { label: 'WORK', href: '#projects' },
+  { label: 'EXPERIENCE', href: '#experience' },
+  { label: 'ABOUT', href: '#about' },
+];
+
+const MOBILE_NAV = NAV_LINKS.filter((link) => link.href !== '#home');
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -14,6 +20,9 @@ const Header = () => {
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : 'unset';
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
   }, [isOpen]);
 
   useEffect(() => {
@@ -23,10 +32,10 @@ const Header = () => {
           if (entry.isIntersecting) setActiveSection(entry.target.id);
         });
       },
-      { rootMargin: '-20% 0px -35% 0px', threshold: 0.1 }
+      { rootMargin: '-25% 0px -45% 0px', threshold: 0.05 }
     );
 
-    NAV.forEach((link) => {
+    MOBILE_NAV.forEach((link) => {
       const el = document.getElementById(link.href.replace('#', ''));
       if (el) observer.observe(el);
     });
@@ -38,65 +47,78 @@ const Header = () => {
     closed: {
       opacity: 0,
       y: '-100%',
-      transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+      transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
     },
     open: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+      transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
     },
   };
 
   return (
     <>
-      <nav className="sticky top-0 z-50 backdrop-blur-lg bg-[rgba(8,8,10,0.55)] border-b border-white/[0.06]">
-        <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-14 py-4 flex items-center justify-between">
-          {/* Logo */}
-          <Link href="#home" className="flex items-center gap-2.5">
+      <header className="fixed top-4 md:top-5 left-0 right-0 z-50 px-4 md:px-8 pointer-events-none">
+        <nav className="pointer-events-auto max-w-[1200px] mx-auto flex items-center justify-between px-4 md:px-6 py-2.5 rounded-full border border-white/[0.14] bg-[#0a0a0d]/80 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.45)]">
+          {/* Exact user logo, recolored white + lime */}
+          <Link
+            href="#home"
+            className="flex items-center shrink-0 hover:opacity-85 transition-opacity"
+            aria-label="Mihir Zalavadiya Home"
+          >
             <Image
-              src="/logo.png"
+              src="/logo-light.png"
               alt="Mihir Zalavadiya"
-              width={64}
-              height={20}
+              width={56}
+              height={30}
+              className="h-[26px] md:h-[28px] w-auto object-contain"
               priority
             />
           </Link>
 
-          {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-9">
-            <div className="flex gap-8 text-sm font-medium">
-              {NAV.map((link) => {
-                const id = link.href.replace('#', '');
-                const active = activeSection === id;
-                return (
+          {/* Desktop center links */}
+          <div className="hidden md:flex items-center gap-3 font-mono text-[12px] font-medium tracking-[0.12em]">
+            {DESKTOP_NAV.map((link, idx) => {
+              const id = link.href.replace('#', '');
+              const active = activeSection === id;
+              return (
+                <React.Fragment key={link.label}>
+                  {idx > 0 && <span className="text-white/25">/</span>}
                   <Link
-                    key={link.label}
                     href={link.href}
-                    className={`transition-colors ${
-                      active ? 'text-white' : 'text-white/75 hover:text-white'
+                    className={`relative px-1.5 py-1 transition-colors ${
+                      active
+                        ? 'text-white'
+                        : 'text-white/70 hover:text-[#c6ff00]'
                     }`}
                   >
                     {link.label}
+                    {active && (
+                      <span className="absolute left-1/2 -bottom-0.5 -translate-x-1/2 w-1 h-1 rounded-full bg-[#c6ff00]" />
+                    )}
                   </Link>
-                );
-              })}
-            </div>
-            <div className="flex items-center gap-3">
-              <a
-                href={SITE_CONFIG.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[13.5px] font-semibold text-white/85 px-4 py-2 border border-white/[0.12] rounded-[10px] hover:border-white/[0.28] hover:text-white transition-colors"
-              >
-                Resume
-              </a>
-              <Link
-                href="#contact"
-                className="text-[13.5px] font-semibold text-[#0a0a0f] bg-white px-4 py-2 rounded-[10px] hover:bg-[#ded9ff] transition-colors"
-              >
-                Hire Me
-              </Link>
-            </div>
+                </React.Fragment>
+              );
+            })}
+            <span className="text-white/25">/</span>
+            <a
+              href={SITE_CONFIG.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-1.5 py-1 text-white/70 hover:text-[#c6ff00] transition-colors"
+            >
+              RESUME
+            </a>
+          </div>
+
+          {/* Right CTA */}
+          <div className="hidden md:flex items-center">
+            <Link
+              href="#contact"
+              className="inline-flex items-center gap-1.5 font-mono text-[12px] font-bold tracking-[0.08em] uppercase bg-[#c6ff00] text-[#070709] px-4 py-2 rounded-full hover:bg-white transition-colors"
+            >
+              HIRE ME <span className="text-[13px] leading-none">&#8599;</span>
+            </Link>
           </div>
 
           {/* Mobile toggle */}
@@ -104,27 +126,27 @@ const Header = () => {
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
             aria-expanded={isOpen}
-            className="relative z-50 h-10 w-10 flex items-center justify-center rounded-full bg-white/[0.06] border border-white/10 md:hidden"
+            className="relative z-50 h-9 w-9 flex items-center justify-center rounded-full bg-white/[0.06] border border-white/15 md:hidden"
           >
-            <div className="relative w-5 h-4 flex flex-col justify-between">
+            <div className="relative w-4 h-3.5 flex flex-col justify-between">
               <motion.span
-                animate={isOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
-                className="block h-0.5 w-full bg-white rounded-full origin-center"
+                animate={isOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
+                className="block h-[1.5px] w-full bg-white rounded-full origin-center"
               />
               <motion.span
                 animate={isOpen ? { opacity: 0 } : { opacity: 1 }}
-                className="block h-0.5 w-full bg-white rounded-full"
+                className="block h-[1.5px] w-full bg-[#c6ff00] rounded-full"
               />
               <motion.span
-                animate={isOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
-                className="block h-0.5 w-full bg-white rounded-full origin-center"
+                animate={isOpen ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }}
+                className="block h-[1.5px] w-full bg-white rounded-full origin-center"
               />
             </div>
           </button>
-        </div>
-      </nav>
+        </nav>
+      </header>
 
-      {/* Mobile menu */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -132,35 +154,35 @@ const Header = () => {
             animate="open"
             exit="closed"
             variants={menuVariants}
-            className="fixed inset-0 z-40 flex flex-col items-center justify-center bg-[#08080a] md:hidden"
+            className="fixed inset-0 z-40 flex flex-col items-center justify-center bg-[#070709] md:hidden"
           >
-            <nav className="flex flex-col items-center gap-8">
-              {NAV.map((link) => (
+            <nav className="flex flex-col items-center gap-6">
+              {MOBILE_NAV.map((link) => (
                 <Link
                   key={link.label}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className="font-display text-3xl font-bold text-white hover:text-primary transition-colors"
+                  className="font-poster text-5xl tracking-[0.02em] uppercase text-white hover:text-[#c6ff00] transition-colors"
                 >
                   {link.label}
                 </Link>
               ))}
-              <div className="flex items-center gap-3 mt-4">
+              <div className="flex items-center gap-3 mt-6">
                 <a
                   href={SITE_CONFIG.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setIsOpen(false)}
-                  className="text-sm font-semibold text-white/85 px-6 py-3 border border-white/[0.15] rounded-xl"
+                  className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-white/90 px-6 py-3 border border-white/20 rounded-full"
                 >
-                  Resume
+                  Resume &#8599;
                 </a>
                 <Link
                   href="#contact"
                   onClick={() => setIsOpen(false)}
-                  className="text-sm font-semibold text-[#0a0a0f] bg-white px-6 py-3 rounded-xl"
+                  className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-[#070709] bg-[#c6ff00] px-6 py-3 rounded-full"
                 >
-                  Hire Me
+                  Hire Me &#8599;
                 </Link>
               </div>
             </nav>

@@ -5,31 +5,26 @@ import { PROJECTS_DATA } from '@/utils/constants';
 
 const Projects = () => {
   return (
-    <section id="projects" className="py-24">
+    <section id="projects" className="py-16 md:py-24">
       <Reveal>
-        <p className="font-mono text-[13px] font-medium text-[#b4afff] tracking-[0.12em] mb-4">
-          03 &mdash; SELECTED WORK
-        </p>
-      </Reveal>
-
-      <Reveal>
-        <div className="flex justify-between items-end flex-wrap gap-4 mb-11">
-          <h2 className="font-display font-bold text-[clamp(30px,3.4vw,44px)] tracking-[-0.02em]">
-            Selected projects
-          </h2>
-          <p className="text-[15px] text-white/70 max-w-[340px]">
-            A showcase of technical projects, tools, and experiments.
+        <div className="flex items-center justify-between flex-wrap gap-4 mb-5">
+          <p className="font-mono text-[12.5px] font-semibold text-[#c6ff00] tracking-[0.14em] uppercase flex items-center gap-2.5">
+            <span className="w-2 h-2 rounded-full bg-[#c6ff00]" />
+            03 &mdash; SELECTED WORK
           </p>
+          <span className="font-mono text-[12px] tracking-[0.1em] uppercase text-white/60">
+            {PROJECTS_DATA.length} SHIPPED PROJECTS
+          </span>
         </div>
       </Reveal>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {PROJECTS_DATA.map((project, i) => (
-          <Reveal key={project.id} delay={(i % 3) * 35} className="h-full">
-            <ProjectCard project={project} />
-          </Reveal>
-        ))}
-      </div>
+      <Reveal>
+        <div className="border border-white/[0.12] bg-[#0b0b0e]/85 backdrop-blur-sm">
+          {PROJECTS_DATA.map((project, i) => (
+            <ProjectCard key={project.id} project={project} index={i} />
+          ))}
+        </div>
+      </Reveal>
     </section>
   );
 };

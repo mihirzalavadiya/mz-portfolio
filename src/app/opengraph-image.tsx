@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Mihir Zalavadiya — Frontend Developer';
+export const alt = 'Mihir Zalavadiya — Full-Stack Engineer';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -64,7 +64,7 @@ export default function OpengraphImage() {
             color: '#8b5cf6',
           }}
         >
-          Frontend Developer
+          Full-Stack Engineer
         </div>
 
         <div

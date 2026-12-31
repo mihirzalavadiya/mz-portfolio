@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
     root: path.resolve(__dirname),
   },
   images: {
+    qualities: [75, 95],
     remotePatterns: [
       {
         protocol: 'https',

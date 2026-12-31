@@ -65,7 +65,7 @@ export const ABOUT_CONTENT: AboutSectionContent = {
   ],
   devCard: {
     name: 'Mihir Zalavadiya',
-    role: 'Frontend Engineer',
+    role: 'Full-Stack Engineer',
     location: 'Bangalore',
     status: 'Building awesome',
   },

@@ -4,49 +4,43 @@ import { EXPERIENCE_DATA } from '@/utils/constants';
 
 const Experience = () => {
   return (
-    <section id="experience" className="py-24">
+    <section id="experience" className="py-16 md:py-24">
       <Reveal>
-        <p className="font-mono text-[13px] font-medium text-[#b4afff] tracking-[0.12em] mb-4">
-          02 &mdash; CAREER PATH
+        <p className="font-mono text-[12.5px] font-semibold text-[#c6ff00] tracking-[0.14em] uppercase mb-5">
+          02 &mdash; EXPERIENCE
         </p>
       </Reveal>
-      <Reveal>
-        <h2 className="font-display font-bold text-[clamp(30px,3.4vw,44px)] tracking-[-0.02em] mb-13">
-          Professional experience
-        </h2>
-      </Reveal>
 
-      <div className="relative">
+      <div className="border border-white/[0.12] bg-[#0b0b0e]/85 backdrop-blur-sm divide-y divide-white/[0.12]">
         {EXPERIENCE_DATA.map((job, i) => (
-          <Reveal key={i}>
-            <div className="grid md:grid-cols-[220px_1fr] gap-10 pb-11 border-l border-white/[0.08] pl-9 ml-1.5 relative">
-              <span className="absolute -left-[6px] top-1 w-[11px] h-[11px] rounded-full bg-primary shadow-[0_0_0_4px_rgba(124,116,255,0.15)]" />
-              <div>
-                <div className="font-mono text-[13px] text-white/70 mb-2">
-                  {job.period}
-                </div>
-                <div className="text-sm font-semibold text-[#d2ceff]">
-                  {job.company}
-                </div>
-                <div className="text-[13px] text-white/65 mt-0.5">
-                  {job.location}
-                </div>
+          <Reveal key={i} delay={i * 40}>
+            <div className="p-6 md:p-9 grid md:grid-cols-[84px_1fr] gap-4 md:gap-6 items-start">
+              {/* Index marker */}
+              <div className="font-mono text-[18px] md:text-[20px] font-bold text-[#c6ff00]">
+                [{String(i + 1).padStart(2, '0')}]
               </div>
+
               <div>
-                <h3 className="font-display font-semibold text-[22px] text-white mb-4">
-                  {job.role}
-                </h3>
-                <ul className="flex flex-col gap-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+                  <h3 className="font-poster uppercase tracking-[0.02em] text-[clamp(24px,3vw,34px)] leading-none text-white">
+                    {job.company} &middot; {job.role}
+                  </h3>
+                  <span className="font-mono text-[12px] tracking-[0.08em] uppercase text-white/65">
+                    {job.period} &middot; {job.location}
+                  </span>
+                </div>
+
+                <ul className="grid gap-2.5">
                   {job.description.map((point, j) => {
                     const [lead, ...rest] = point.split(' — ');
                     const hasTitle = rest.length > 0;
                     return (
                       <li
                         key={j}
-                        className="flex gap-3 text-[15px] leading-[1.6] text-white/80"
+                        className="flex gap-3 text-[14.5px] leading-[1.6] text-white/75"
                       >
-                        <span className="text-[#a59fff] shrink-0 mt-0.5">
-                          &#9656;
+                        <span className="text-[#c6ff00] font-bold shrink-0 mt-0.5">
+                          &bull;
                         </span>
                         <span>
                           {hasTitle ? (

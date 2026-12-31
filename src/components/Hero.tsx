@@ -1,172 +1,162 @@
 'use client';
 
-import Link from 'next/link';
 import Image from 'next/image';
 import React from 'react';
 import { motion } from 'framer-motion';
-import { HERO_CONTENT, ABOUT_CONTENT, SITE_CONFIG } from '@/utils/constants';
+
+const TICKER_ITEMS = [
+  'REACT',
+  'NEXT.JS',
+  'TYPESCRIPT',
+  'SPRING BOOT',
+  'FINTECH',
+  'POSTGRESQL',
+  'REDUX',
+  'TAILWIND',
+];
 
 const Hero = () => {
-  const { badge, headline, subtitle, stats } = HERO_CONTENT;
-  const { devCard } = ABOUT_CONTENT;
+  const repeatedTicker = [...TICKER_ITEMS, ...TICKER_ITEMS];
 
   return (
     <section
       id="home"
-      className="grid lg:grid-cols-[1.15fr_0.85fr] gap-14 items-center py-[72px] lg:py-[92px] min-h-[82vh]"
+      className="relative w-full h-[100svh] min-h-[680px] max-h-[960px] flex flex-col justify-between overflow-hidden pt-20 md:pt-22"
     >
-      {/* LEFT */}
-      <div>
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: [0.2, 0.7, 0.2, 1] }}
-          className="inline-flex items-center gap-2.5 px-3.5 py-1.5 border border-[#9b95ff]/45 rounded-full bg-primary/[0.12] text-[13px] font-semibold text-[#dcd9ff] mb-7"
-        >
-          <span className="w-[7px] h-[7px] rounded-full bg-[#7cf5b0] animate-[pulseDot_1.8s_ease-in-out_infinite]" />
-          {badge}
-        </motion.div>
+      {/* Poster center stage — tight unified poster lockup matching mockup */}
+      <div className="relative flex-1 min-h-0 flex flex-col items-center justify-end max-w-[1440px] w-full mx-auto px-4 md:px-10 select-none overflow-hidden">
+        {/* Subtle atmospheric aura behind head & shoulders */}
+        <div
+          aria-hidden="true"
+          className="absolute bottom-[18%] left-1/2 -translate-x-1/2 w-[340px] sm:w-[480px] md:w-[660px] h-[340px] sm:h-[440px] md:h-[520px] rounded-full pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(closest-side, rgba(198,255,0,0.12), rgba(198,255,0,0.03) 55%, transparent)',
+            filter: 'blur(30px)',
+          }}
+        />
 
-        <motion.h1
-          initial={{ opacity: 0, y: 12 }}
+        {/* Layer 1 (back): WIDER giant condensed "MIHIR" brought closer to FRONTEND */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.38, delay: 0.04, ease: [0.2, 0.7, 0.2, 1] }}
-          className="font-display font-bold text-[clamp(46px,6vw,78px)] leading-[1.02] tracking-[-0.03em] mb-6"
+          transition={{ duration: 0.4, ease: [0.2, 0.7, 0.2, 1] }}
+          className="absolute top-[15%] sm:top-[11%] md:top-[8.5%] left-0 right-0 z-10 flex justify-center pointer-events-none"
         >
-          {headline.pre}
-          <span
-            style={{
-              background:
-                'linear-gradient(110deg,#b7b3ff,#7c74ff 40%,#5ac8fa)',
-              WebkitBackgroundClip: 'text',
-              backgroundClip: 'text',
-              color: 'transparent',
-            }}
-          >
-            {headline.highlight}
+          <span className="font-poster uppercase text-white leading-[0.82] tracking-[0.035em] text-[clamp(124px,30vw,375px)]">
+            MIHIR
           </span>
-          {headline.post}
-        </motion.h1>
+        </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.38, delay: 0.08, ease: [0.2, 0.7, 0.2, 1] }}
-          className="text-lg leading-[1.6] text-white/75 max-w-[490px] mb-9"
+        {/* Crisp flat rotating acid-lime sticker hugging the right edge of R */}
+        <motion.a
+          href="#contact"
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.38, delay: 0.1 }}
+          aria-label="Open to work 2026 — contact Mihir"
+          className="hidden sm:flex absolute right-[8%] md:right-[13%] lg:right-[18.5%] top-[40%] md:top-[44%] z-30 w-[94px] h-[94px] md:w-[112px] md:h-[112px] rounded-full bg-[#c6ff00] text-[#070709] items-center justify-center hover:scale-105 transition-transform"
         >
-          {subtitle}
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.38, delay: 0.12, ease: [0.2, 0.7, 0.2, 1] }}
-          className="flex gap-3.5 flex-wrap"
-        >
-          <Link
-            href="#projects"
-            className="inline-flex items-center gap-2.5 bg-white text-[#0a0a0f] font-bold text-[15px] px-6 py-3.5 rounded-xl hover:bg-[#ded9ff] hover:-translate-y-0.5 transition-all"
+          <svg
+            viewBox="0 0 120 120"
+            className="w-full h-full sticker-spin"
+            aria-hidden="true"
           >
-            View My Work <span className="text-base">&#8594;</span>
-          </Link>
-          <Link
-            href="#contact"
-            className="inline-flex items-center gap-2.5 text-white font-semibold text-[15px] px-6 py-3.5 border border-white/[0.15] rounded-xl hover:border-white/[0.35] hover:-translate-y-0.5 transition-all"
-          >
-            Get in Touch
-          </Link>
-          {SITE_CONFIG.socials.linkedin && (
-            <a
-              href={SITE_CONFIG.socials.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn profile"
-              className="inline-flex items-center gap-2 text-white/85 font-semibold text-[15px] px-5 py-3.5 border border-white/[0.15] rounded-xl hover:border-[#9b95ff]/55 hover:text-white hover:bg-primary/[0.08] hover:-translate-y-0.5 transition-all"
+            <defs>
+              <path
+                id="openToWorkPath"
+                d="M 60, 60 m -41, 0 a 41,41 0 1,1 82,0 a 41,41 0 1,1 -82,0"
+              />
+            </defs>
+            <text
+              fill="#070709"
+              fontSize="11.2"
+              fontWeight="800"
+              letterSpacing="2.4"
+              className="font-mono uppercase"
             >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" />
-              </svg>
-              LinkedIn
-            </a>
-          )}
+              <textPath href="#openToWorkPath" startOffset="2%">
+                OPEN TO WORK &bull; 2026 &bull;
+              </textPath>
+            </text>
+          </svg>
+          <span
+            aria-hidden="true"
+            className="absolute text-2xl font-bold text-[#070709] leading-none"
+          >
+            &#10035;
+          </span>
+        </motion.a>
+
+        {/* Layer 2 (middle): Close-up monumental HD grey-suit cutout portrait */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.42, delay: 0.04, ease: [0.2, 0.7, 0.2, 1] }}
+          className="absolute bottom-[-12%] sm:bottom-[-20%] md:bottom-[-28%] left-1/2 -translate-x-1/2 z-20 h-[96%] sm:h-[116%] md:h-[132%] aspect-[3/4] max-w-[120vw] pointer-events-none"
+        >
+          <Image
+            src="/person-suit-final.png"
+            alt="Mihir Zalavadiya — Full-Stack Engineer"
+            fill
+            priority
+            quality={95}
+            sizes="(max-width: 640px) 115vw, (max-width: 1024px) 680px, 840px"
+            className="object-contain object-top"
+          />
         </motion.div>
 
-        {/* Stats */}
+        {/* Layer 3 (front): NARROWER "FRONTEND" brought up tighter toward MIHIR */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.38, delay: 0.16, ease: [0.2, 0.7, 0.2, 1] }}
-          className="flex gap-10 mt-14 flex-wrap"
+          transition={{ duration: 0.4, delay: 0.08, ease: [0.2, 0.7, 0.2, 1] }}
+          className="relative z-30 w-full flex justify-center pointer-events-none pb-3 sm:pb-12 md:pb-16"
         >
-          {stats.map((stat) => (
-            <div key={stat.label}>
-              <div className="font-display font-bold text-[30px] text-white">
-                {stat.value}
-                {stat.accent && (
-                  <span className="text-[#a59fff]">{stat.accent}</span>
-                )}
-              </div>
-              <div className="text-[13px] text-white/70 mt-0.5">
-                {stat.label}
-              </div>
-            </div>
-          ))}
+          <h1 className="font-poster uppercase text-white leading-[0.82] tracking-[0.005em] text-[clamp(56px,13.2vw,166px)] drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
+            FULLSTACK
+          </h1>
         </motion.div>
+
+        {/* Bottom-left & bottom-right corner metadata aligned with lower poster edge */}
+        <div className="relative z-30 w-full flex items-end justify-between gap-3 pb-3 sm:pb-0 px-1 md:px-2 sm:pointer-events-none sm:static">
+          <div className="sm:absolute sm:left-6 md:left-10 sm:bottom-6 z-30 font-mono text-[10.5px] sm:text-[11.5px] md:text-[12.5px] tracking-[0.12em] uppercase text-white/75 leading-[1.55]">
+            <div>BANGALORE &middot; 12.97&deg; N</div>
+            <div className="text-white/95">4+ YRS @ KRISTAL.AI</div>
+          </div>
+
+          <div className="sm:absolute sm:right-6 md:right-10 sm:bottom-6 z-30 flex flex-col sm:flex-row items-end sm:items-center gap-2 pointer-events-auto">
+            <a
+              href="#contact"
+              className="sm:hidden inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold tracking-[0.08em] uppercase bg-[#c6ff00] text-[#070709] px-3 py-1 rounded-full"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#070709] animate-[pulseDot_1.6s_ease-in-out_infinite]" />
+              OPEN 2026
+            </a>
+
+            <div className="font-mono text-[10.5px] sm:text-[11.5px] md:text-[12.5px] font-semibold tracking-[0.1em] uppercase px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-[#c6ff00]/45 bg-[#0c0e06]/85 backdrop-blur-md text-white whitespace-nowrap">
+              <span className="text-[#c6ff00]">END-TO-END</span> BUILDER
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* RIGHT — image + code card */}
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.42, delay: 0.08, ease: [0.2, 0.7, 0.2, 1] }}
-        className="relative w-full max-w-[460px] mx-auto lg:max-w-none lg:mx-0"
-      >
-        <div className="relative rounded-3xl overflow-hidden border border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.5)]">
-          <div className="relative aspect-[4/5]">
-            <Image
-              src="/person2.png"
-              alt="Mihir Zalavadiya"
-              fill
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover"
-              priority
-            />
-          </div>
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                'linear-gradient(to top, rgba(8,8,10,0.55), transparent 45%)',
-            }}
-          />
+      {/* Full-bleed single-row acid-lime infinite marquee ticker */}
+      <div className="relative z-30 shrink-0 w-full bg-[#c6ff00] text-[#070709] border-y border-[#c6ff00] py-2.5 md:py-3 overflow-hidden">
+        <div className="marquee-track flex flex-nowrap items-center">
+          {repeatedTicker.map((item, i) => (
+            <span
+              key={`${item}-${i}`}
+              className="inline-flex shrink-0 items-center gap-6 md:gap-8 pr-6 md:pr-8 font-mono text-[12px] md:text-[13.5px] font-extrabold tracking-[0.14em] uppercase whitespace-nowrap"
+            >
+              {item}
+              <span aria-hidden="true" className="text-[11px]">
+                &#10022;
+              </span>
+            </span>
+          ))}
         </div>
-
-        {/* Floating code card */}
-        <div className="absolute -bottom-6 -left-6 bg-[rgba(14,14,18,0.9)] backdrop-blur-md border border-white/10 rounded-2xl px-[18px] py-4 font-mono text-[12.5px] leading-[1.7] shadow-[0_20px_40px_rgba(0,0,0,0.5)] animate-[floaty_6s_ease-in-out_infinite] hidden sm:block">
-          <div className="text-[#6f6fa0]">
-            <span className="text-[#c586ff]">const</span>{' '}
-            <span className="text-[#7cc5ff]">developer</span> = {'{'}
-          </div>
-          <div className="text-[#9a9ac0] pl-3.5">
-            role: <span className="text-[#a3e8b0]">&quot;{devCard.role}&quot;</span>,
-          </div>
-          <div className="text-[#9a9ac0] pl-3.5">
-            location:{' '}
-            <span className="text-[#a3e8b0]">&quot;{devCard.location}&quot;</span>,
-          </div>
-          <div className="text-[#9a9ac0] pl-3.5">
-            status:{' '}
-            <span className="text-[#a3e8b0]">&quot;{devCard.status}&quot;</span>
-          </div>
-          <div className="text-[#6f6fa0]">{'}'};</div>
-        </div>
-      </motion.div>
+      </div>
     </section>
   );
 };

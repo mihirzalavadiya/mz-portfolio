@@ -1,8 +1,19 @@
 import type { Metadata } from 'next';
-import { Space_Grotesk, Manrope, JetBrains_Mono } from 'next/font/google';
+import {
+  Anton,
+  Space_Grotesk,
+  Manrope,
+  JetBrains_Mono,
+} from 'next/font/google';
 import './globals.css';
 import MotionProvider from '@/components/MotionProvider';
 import ScrollProgress from '@/components/ScrollProgress';
+
+const anton = Anton({
+  variable: '--font-anton',
+  subsets: ['latin'],
+  weight: ['400'],
+});
 
 const spaceGrotesk = Space_Grotesk({
   variable: '--font-space-grotesk',
@@ -22,22 +33,23 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mihirzalavadiya.vercel.app'),
-  title: 'Mihir Zalavadiya | Frontend Developer',
+  title: 'Mihir Zalavadiya | Full-Stack Engineer',
   description:
-    'Portfolio of Mihir Zalavadiya, a Frontend Developer specializing in React, Next.js, and modern UI design based in Bangalore.',
+    'Portfolio of Mihir Zalavadiya, a Full-Stack Engineer specializing in React, Next.js, TypeScript, Spring Boot, and PostgreSQL based in Bangalore.',
   keywords: [
     'Mihir Zalavadiya',
+    'Full-Stack Engineer',
     'Frontend Developer',
     'React Developer',
     'Next.js',
+    'Spring Boot',
     'Portfolio',
     'Bangalore',
-    'Web Designer',
   ],
   openGraph: {
-    title: 'Mihir Zalavadiya | Frontend Developer',
+    title: 'Mihir Zalavadiya | Full-Stack Engineer',
     description:
-      'Building pixel-perfect, engaging & accessible digital experiences with React and Next.js.',
+      'Building fast, scalable web applications end-to-end with React, Next.js, Spring Boot, and PostgreSQL.',
     url: 'https://mihirzalavadiya.vercel.app',
     siteName: 'Mihir Zalavadiya',
     locale: 'en_IN',
@@ -45,9 +57,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Mihir Zalavadiya | Frontend Developer',
+    title: 'Mihir Zalavadiya | Full-Stack Engineer',
     description:
-      'Building pixel-perfect, engaging & accessible digital experiences with React and Next.js.',
+      'Building fast, scalable web applications end-to-end with React, Next.js, Spring Boot, and PostgreSQL.',
   },
   icons: {
     icon: '/favicon-mz.ico',
@@ -65,7 +77,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${spaceGrotesk.variable} ${manrope.variable} ${jetbrainsMono.variable} antialiased`}
+        className={`${anton.variable} ${spaceGrotesk.variable} ${manrope.variable} ${jetbrainsMono.variable} antialiased`}
       >
         <MotionProvider>
           <ScrollProgress />

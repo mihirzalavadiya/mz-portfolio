@@ -107,7 +107,7 @@ const GalleryCarousel = ({ images, title }: GalleryCarouselProps) => {
         <button
           onClick={() => go(index - 1)}
           aria-label="Previous image"
-          className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 grid place-items-center rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-white hover:bg-primary/80 hover:border-primary transition-colors"
+          className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 grid place-items-center rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white hover:bg-[#c6ff00] hover:text-[#070709] hover:border-[#c6ff00] transition-colors"
         >
           <svg
             width="18"
@@ -125,7 +125,7 @@ const GalleryCarousel = ({ images, title }: GalleryCarouselProps) => {
         <button
           onClick={() => go(index + 1)}
           aria-label="Next image"
-          className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 grid place-items-center rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-white hover:bg-primary/80 hover:border-primary transition-colors"
+          className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 grid place-items-center rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white hover:bg-[#c6ff00] hover:text-[#070709] hover:border-[#c6ff00] transition-colors"
         >
           <svg
             width="18"
@@ -151,7 +151,7 @@ const GalleryCarousel = ({ images, title }: GalleryCarouselProps) => {
             aria-label={`Go to image ${i + 1}`}
             className={`h-2 rounded-full transition-all ${
               i === index
-                ? 'w-6 bg-primary'
+                ? 'w-6 bg-[#c6ff00]'
                 : 'w-2 bg-white/25 hover:bg-white/45'
             }`}
           />

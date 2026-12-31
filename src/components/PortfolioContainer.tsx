@@ -10,15 +10,20 @@ import Footer from './Footer';
 
 const PortfolioContainer = () => {
   return (
-    <div className="relative min-h-screen bg-[#08080a] text-[#ededf2]">
+    <div className="relative min-h-screen bg-[#070709] text-[#f4f4f6]">
       <Ambient />
       <Header />
-      <main className="relative z-[1] max-w-[1440px] mx-auto px-6 md:px-10 lg:px-14">
+      <main className="relative z-[1]">
+        {/* Full-bleed poster hero */}
         <Hero />
-        <About />
-        <Experience />
-        <Projects />
-        <Contact />
+
+        {/* Structured content sections */}
+        <div className="max-w-[1280px] mx-auto px-6 md:px-10 lg:px-14">
+          <About />
+          <Experience />
+          <Projects />
+          <Contact />
+        </div>
       </main>
       <Footer />
     </div>
