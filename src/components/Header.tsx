@@ -73,7 +73,7 @@ const Header = () => {
                     key={link.label}
                     href={link.href}
                     className={`transition-colors ${
-                      active ? 'text-white' : 'text-white/60 hover:text-white'
+                      active ? 'text-white' : 'text-white/75 hover:text-white'
                     }`}
                   >
                     {link.label}
@@ -103,6 +103,7 @@ const Header = () => {
           <button
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
+            aria-expanded={isOpen}
             className="relative z-50 h-10 w-10 flex items-center justify-center rounded-full bg-white/[0.06] border border-white/10 md:hidden"
           >
             <div className="relative w-5 h-4 flex flex-col justify-between">

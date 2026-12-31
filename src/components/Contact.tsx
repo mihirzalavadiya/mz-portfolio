@@ -85,11 +85,11 @@ const Contact = () => {
   return (
     <section id="contact" className="py-24 pb-15">
       <motion.p
-        initial={{ opacity: 0, y: 26 }}
+        initial={{ opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.75, ease: [0.2, 0.7, 0.2, 1] }}
-        className="font-mono text-[13px] text-primary tracking-[0.12em] mb-4"
+        transition={{ duration: 0.4, ease: [0.2, 0.7, 0.2, 1] }}
+        className="font-mono text-[13px] font-medium text-[#b4afff] tracking-[0.12em] mb-4"
       >
         04 &mdash; GET IN TOUCH
       </motion.p>
@@ -100,7 +100,7 @@ const Contact = () => {
           <h2 className="font-display font-bold text-[clamp(32px,3.6vw,48px)] leading-[1.08] tracking-[-0.02em] mb-5.5">
             Let&apos;s build something together.
           </h2>
-          <p className="text-[16.5px] leading-[1.65] text-white/60 mb-9 max-w-[400px]">
+          <p className="text-[16.5px] leading-[1.65] text-white/75 mb-9 max-w-[400px]">
             Have a project in mind or want to talk modern web tech? Drop a
             message and I&apos;ll get back to you.
           </p>
@@ -109,11 +109,11 @@ const Contact = () => {
               href="mailto:mihirzalavadiya1@gmail.com"
               className="flex items-center gap-3.5 group"
             >
-              <span className="w-11 h-11 rounded-xl border border-white/[0.12] grid place-items-center text-lg group-hover:border-primary/50 transition-colors">
+              <span className="w-11 h-11 rounded-xl border border-white/[0.15] grid place-items-center text-lg group-hover:border-[#9b95ff]/60 transition-colors">
                 &#9993;
               </span>
               <span>
-                <span className="block text-[12.5px] text-white/45">
+                <span className="block text-[12.5px] text-white/65">
                   Email me
                 </span>
                 <span className="text-[15.5px] font-semibold text-white break-all">
@@ -122,11 +122,11 @@ const Contact = () => {
               </span>
             </a>
             <div className="flex items-center gap-3.5">
-              <span className="w-11 h-11 rounded-xl border border-white/[0.12] grid place-items-center text-lg">
+              <span className="w-11 h-11 rounded-xl border border-white/[0.15] grid place-items-center text-lg">
                 &#9906;
               </span>
               <span>
-                <span className="block text-[12.5px] text-white/45">
+                <span className="block text-[12.5px] text-white/65">
                   Location
                 </span>
                 <span className="text-[15.5px] font-semibold text-white">
@@ -162,7 +162,7 @@ const Contact = () => {
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-2">
-                  <label className="text-[13px] text-white/60">Your Name</label>
+                  <label className="text-[13px] text-white/75">Your Name</label>
                   <input
                     type="text"
                     name="name"
@@ -173,7 +173,7 @@ const Contact = () => {
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-[13px] text-white/60">Your Email</label>
+                  <label className="text-[13px] text-white/75">Your Email</label>
                   <input
                     type="email"
                     name="email"
@@ -185,7 +185,7 @@ const Contact = () => {
                 </div>
               </div>
               <div className="flex flex-col gap-2">
-                <label className="text-[13px] text-white/60">Subject</label>
+                <label className="text-[13px] text-white/75">Subject</label>
                 <input
                   type="text"
                   name="subject"
@@ -196,7 +196,7 @@ const Contact = () => {
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <label className="text-[13px] text-white/60">Message</label>
+                <label className="text-[13px] text-white/75">Message</label>
                 <textarea
                   rows={4}
                   name="message"

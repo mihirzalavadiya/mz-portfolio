@@ -45,21 +45,21 @@ const ProjectDetailsView = ({ project }: Props) => {
         {/* HERO */}
         <section className="pt-16 pb-11">
           <Reveal>
-            <span className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.1em] uppercase text-primary px-3 py-1.5 border border-primary/30 rounded-full mb-6">
+            <span className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-[0.1em] uppercase text-[#c4bfff] px-3 py-1.5 border border-[#9b95ff]/40 bg-primary/[0.1] rounded-full mb-6">
               {project.category}
             </span>
           </Reveal>
-          <Reveal delay={60}>
+          <Reveal delay={30}>
             <h1 className="font-display font-bold text-[clamp(40px,5.5vw,68px)] leading-[1.03] tracking-[-0.03em] mb-5 max-w-[900px]">
               {project.title}
             </h1>
           </Reveal>
-          <Reveal delay={120}>
-            <p className="text-lg leading-[1.6] text-white/60 max-w-[660px] mb-8">
+          <Reveal delay={60}>
+            <p className="text-lg leading-[1.6] text-white/75 max-w-[660px] mb-8">
               {project.description}
             </p>
           </Reveal>
-          <Reveal delay={180}>
+          <Reveal delay={90}>
             <div className="flex gap-3 flex-wrap">
               {project.liveUrl && (
                 <a
@@ -68,7 +68,7 @@ const ProjectDetailsView = ({ project }: Props) => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 bg-white text-[#0a0a0f] font-bold text-[15px] px-5.5 py-3.5 rounded-xl hover:bg-[#ded9ff] hover:-translate-y-0.5 transition-all"
                 >
-                  Visit Live Site <span>&#8599;</span>
+                  {project.liveLabel ?? 'Visit Live Site'} <span>&#8599;</span>
                 </a>
               )}
               {project.githubUrl && (
@@ -101,20 +101,55 @@ const ProjectDetailsView = ({ project }: Props) => {
         <section className="grid lg:grid-cols-[1fr_320px] gap-14 items-start pb-16">
           <div>
             <Reveal>
-              <div className="font-mono text-[13px] text-primary tracking-[0.1em] mb-3.5">
-                // OVERVIEW
+              <div className="font-mono text-[13px] text-[#b4afff] tracking-[0.1em] mb-3.5">
+                {'// OVERVIEW'}
               </div>
               <h2 className="font-display font-semibold text-[26px] mb-4">
                 Project Overview
               </h2>
-              <p className="text-[16.5px] leading-[1.75] text-white/[0.66] whitespace-pre-line">
+              <p className="text-[16.5px] leading-[1.75] text-white/75 whitespace-pre-line">
                 {project.overview}
               </p>
             </Reveal>
+            {project.caseStudy && (
+              <Reveal>
+                <div className="mt-11">
+                  <div className="font-mono text-[13px] text-[#b4afff] tracking-[0.1em] mb-3.5">
+                    {'// CASE STUDY'}
+                  </div>
+                  <h2 className="font-display font-semibold text-[26px] mb-5.5">
+                    Problem to Result
+                  </h2>
+                  <div className="grid sm:grid-cols-2 gap-3.5">
+                    {[
+                      { label: '01 · Problem', text: project.caseStudy.problem },
+                      { label: '02 · What I Built', text: project.caseStudy.built },
+                      {
+                        label: '03 · Challenge & Fix',
+                        text: project.caseStudy.challenge,
+                      },
+                      { label: '04 · Result', text: project.caseStudy.result },
+                    ].map((item) => (
+                      <div
+                        key={item.label}
+                        className="p-5 border border-white/[0.09] rounded-[14px] bg-white/[0.02]"
+                      >
+                        <div className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-[#b4afff] mb-2">
+                          {item.label}
+                        </div>
+                        <p className="text-[14.5px] leading-[1.6] text-white/80">
+                          {item.text}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
+            )}
             <Reveal>
               <div className="mt-11">
-                <div className="font-mono text-[13px] text-primary tracking-[0.1em] mb-3.5">
-                  // FEATURES
+                <div className="font-mono text-[13px] text-[#b4afff] tracking-[0.1em] mb-3.5">
+                  {'// FEATURES'}
                 </div>
                 <h2 className="font-display font-semibold text-[26px] mb-5.5">
                   Key Features
@@ -139,31 +174,31 @@ const ProjectDetailsView = ({ project }: Props) => {
           </div>
 
           {/* Sidebar */}
-          <Reveal delay={120}>
-            <aside className="lg:sticky lg:top-24 border border-white/[0.09] rounded-[20px] p-6.5 bg-white/[0.02]">
-              <div className="font-mono text-xs text-white/50 mb-3.5">
+          <Reveal delay={60}>
+            <aside className="lg:sticky lg:top-24 border border-white/[0.11] rounded-[20px] p-6.5 bg-white/[0.025]">
+              <div className="font-mono text-xs font-medium text-white/70 mb-3.5">
                 TECH STACK
               </div>
               <div className="flex flex-wrap gap-2.5 mb-6.5">
                 {project.techStack.map((t) => (
                   <span
                     key={t}
-                    className="font-mono text-[12.5px] font-medium text-white/85 px-3 py-1.5 border border-white/10 rounded-[9px] bg-white/[0.02]"
+                    className="font-mono text-[12.5px] font-medium text-white/90 px-3 py-1.5 border border-white/[0.12] rounded-[9px] bg-white/[0.03]"
                   >
                     {t}
                   </span>
                 ))}
               </div>
-              <div className="h-px bg-white/[0.08] my-5.5" />
+              <div className="h-px bg-white/[0.1] my-5.5" />
               <div className="flex flex-col gap-3">
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between text-sm font-semibold text-white px-4 py-3 rounded-[11px] bg-primary/[0.12] border border-primary/30 hover:bg-primary/20 transition-colors"
+                    className="flex items-center justify-between text-sm font-semibold text-white px-4 py-3 rounded-[11px] bg-primary/[0.16] border border-[#9b95ff]/40 hover:bg-primary/25 transition-colors"
                   >
-                    Live Site <span>&#8599;</span>
+                    {project.liveLabel ?? 'Live Site'} <span>&#8599;</span>
                   </a>
                 )}
                 {project.githubUrl && (
@@ -185,8 +220,8 @@ const ProjectDetailsView = ({ project }: Props) => {
         {project.gallery && project.gallery.length > 0 && (
           <section className="pb-14">
             <Reveal>
-              <div className="font-mono text-[13px] text-primary tracking-[0.1em] mb-3.5">
-                // GALLERY
+              <div className="font-mono text-[13px] text-[#b4afff] tracking-[0.1em] mb-3.5">
+                {'// GALLERY'}
               </div>
               <h2 className="font-display font-semibold text-[26px] mb-6.5">
                 Project Gallery
@@ -200,18 +235,18 @@ const ProjectDetailsView = ({ project }: Props) => {
 
         {/* NEXT PROJECT */}
         <motion.div
-          initial={{ opacity: 0, y: 26 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.75, ease: [0.2, 0.7, 0.2, 1] }}
+          transition={{ duration: 0.4, ease: [0.2, 0.7, 0.2, 1] }}
           className="py-5 pb-18"
         >
           <Link
             href={`/projects/${next.id}`}
-            className="group flex items-center justify-between p-8 border border-white/[0.09] rounded-[20px] bg-white/[0.02] hover:border-primary/45 hover:bg-primary/[0.05] transition-all"
+            className="group flex items-center justify-between p-8 border border-white/[0.11] rounded-[20px] bg-white/[0.025] hover:border-[#9b95ff]/50 hover:bg-primary/[0.06] transition-all"
           >
             <div>
-              <div className="font-mono text-xs text-white/50 mb-1.5">
+              <div className="font-mono text-xs text-white/65 mb-1.5">
                 NEXT PROJECT
               </div>
               <div className="font-display font-semibold text-2xl text-white">

@@ -11,12 +11,18 @@ type AboutStat = {
   label: string;
 };
 
+type SkillGroup = {
+  category: string;
+  items: string[];
+};
+
 type AboutSectionContent = {
   sectionTitle: string;
   headline: string;
   description: string[];
   techStackTitle: string;
   skills: string[];
+  skillGroups: SkillGroup[];
   devCard: DeveloperCardConfig;
   stats: AboutStat[];
 };
@@ -43,6 +49,20 @@ export const ABOUT_CONTENT: AboutSectionContent = {
     'Framer Motion',
     'Git',
   ],
+  skillGroups: [
+    {
+      category: 'Frontend',
+      items: ['Next.js', 'React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'SCSS'],
+    },
+    {
+      category: 'Backend & Data',
+      items: ['Node.js', 'Java / Spring Boot', 'PostgreSQL'],
+    },
+    {
+      category: 'State, Motion & Tools',
+      items: ['Redux', 'Framer Motion', 'Git'],
+    },
+  ],
   devCard: {
     name: 'Mihir Zalavadiya',
     role: 'Frontend Engineer',
@@ -51,6 +71,6 @@ export const ABOUT_CONTENT: AboutSectionContent = {
   },
   stats: [
     { value: '12+', label: 'Technologies across the modern stack' },
-    { value: '100%', label: 'Focus on clean, accessible code' },
+    { value: '80%', label: 'Faster KYC onboarding at Kristal.AI' },
   ],
 };

@@ -34,6 +34,21 @@ export const metadata: Metadata = {
     'Bangalore',
     'Web Designer',
   ],
+  openGraph: {
+    title: 'Mihir Zalavadiya | Frontend Developer',
+    description:
+      'Building pixel-perfect, engaging & accessible digital experiences with React and Next.js.',
+    url: 'https://mihirzalavadiya.vercel.app',
+    siteName: 'Mihir Zalavadiya',
+    locale: 'en_IN',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Mihir Zalavadiya | Frontend Developer',
+    description:
+      'Building pixel-perfect, engaging & accessible digital experiences with React and Next.js.',
+  },
   icons: {
     icon: '/favicon-mz.ico',
   },

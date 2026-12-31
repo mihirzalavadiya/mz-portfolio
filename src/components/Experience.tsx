@@ -6,7 +6,7 @@ const Experience = () => {
   return (
     <section id="experience" className="py-24">
       <Reveal>
-        <p className="font-mono text-[13px] text-primary tracking-[0.12em] mb-4">
+        <p className="font-mono text-[13px] font-medium text-[#b4afff] tracking-[0.12em] mb-4">
           02 &mdash; CAREER PATH
         </p>
       </Reveal>
@@ -22,13 +22,13 @@ const Experience = () => {
             <div className="grid md:grid-cols-[220px_1fr] gap-10 pb-11 border-l border-white/[0.08] pl-9 ml-1.5 relative">
               <span className="absolute -left-[6px] top-1 w-[11px] h-[11px] rounded-full bg-primary shadow-[0_0_0_4px_rgba(124,116,255,0.15)]" />
               <div>
-                <div className="font-mono text-[13px] text-white/50 mb-2">
+                <div className="font-mono text-[13px] text-white/70 mb-2">
                   {job.period}
                 </div>
-                <div className="text-sm font-semibold text-[#c9c5ff]">
+                <div className="text-sm font-semibold text-[#d2ceff]">
                   {job.company}
                 </div>
-                <div className="text-[13px] text-white/45 mt-0.5">
+                <div className="text-[13px] text-white/65 mt-0.5">
                   {job.location}
                 </div>
               </div>
@@ -43,9 +43,9 @@ const Experience = () => {
                     return (
                       <li
                         key={j}
-                        className="flex gap-3 text-[15px] leading-[1.55] text-white/70"
+                        className="flex gap-3 text-[15px] leading-[1.6] text-white/80"
                       >
-                        <span className="text-primary shrink-0 mt-0.5">
+                        <span className="text-[#a59fff] shrink-0 mt-0.5">
                           &#9656;
                         </span>
                         <span>

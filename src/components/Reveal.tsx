@@ -14,11 +14,11 @@ const Reveal = ({ children, className, delay = 0 }: RevealProps) => {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 26 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -5% 0px' }}
+      viewport={{ once: true, margin: '0px 0px -3% 0px' }}
       transition={{
-        duration: 0.75,
+        duration: 0.4,
         delay: delay / 1000,
         ease: [0.2, 0.7, 0.2, 1],
       }}

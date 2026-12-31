@@ -4,12 +4,12 @@ export const SITE_CONFIG = {
   // 👇 Apna resume link yahan update karo (Google Drive / Notion / hosted PDF — koi bhi).
   //    Jab bhi resume change ho, bas ye ek line badalni hai.
   resumeUrl:
-    'https://drive.google.com/file/d/1AISU1_0LiNQt7oL0rK4akMN7tUfZsqMK/view?usp=sharing',
+    'https://drive.google.com/file/d/1d6p2-vDFuTVDOHcUVeKXePtlNr1fYlC0/view?usp=sharing',
 
   // Social links (footer ke liye — jab chaaho fill kar dena).
   socials: {
     github: 'https://github.com/mihirzalavadiya',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/mihirzalavadiya',
     twitter: '',
   },
 

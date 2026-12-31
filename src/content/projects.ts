@@ -1,3 +1,10 @@
+export interface CaseStudy {
+  problem: string;
+  built: string;
+  challenge: string;
+  result: string;
+}
+
 export interface ProjectItem {
   id: number;
   title: string;
@@ -6,9 +13,11 @@ export interface ProjectItem {
   image: string;
   techStack: string[];
   liveUrl: string;
+  liveLabel?: string;
   githubUrl: string;
   keyFeatures: string[];
   overview: string;
+  caseStudy?: CaseStudy;
   gallery?: string[];
 }
 
@@ -34,6 +43,16 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ],
     overview:
       'Bulk Kristal Upload is an internal console that lets operations teams create investment products (Bonds, Managed Funds, Direct Funds) in bulk from a single CSV. It runs a real parsing-and-validation pipeline — handling quoted fields, embedded commas, CRLF and BOM — and enforces two tiers of checks (file-level and row-level) so a bad file is rejected before anything is imported. Every non-error record must be opened and marked reviewed before publishing. Built in Next.js with a theme-agnostic component layer, a no-flash light/dark switch, and 78 tests covering the parser, validator, CSV output, and a full wizard walkthrough.',
+    caseStudy: {
+      problem:
+        'Operations teams had to create investment products one by one manually, making bulk launches slow and error-prone.',
+      built:
+        'A five-step Next.js wizard (upload, review, documents, whitelist, publish) with downloadable templates, per-record review gates, and country × entity whitelist matrices.',
+      challenge:
+        'Real-world CSVs contain quoted fields, embedded commas, newlines, CRLF endings, and BOM markers. Solved with a custom two-tier parsing and validation pipeline that rejects malformed files before import.',
+      result:
+        'Covered by 78 Vitest tests across the parser, validator, CSV output, and full wizard flow, with zero unreviewed records allowed to publish.',
+    },
     gallery: [
       '/projects/bulk_upload_1.png',
       '/projects/bulk_upload_2.png',
@@ -123,30 +142,21 @@ export const PROJECTS_DATA: ProjectItem[] = [
 
     overview:
       'Frontend System Design Playground is a browser-based tool built for developers who want to go beyond whiteboard diagrams when practicing system design interviews. It lets you interactively define problems with scale metrics, build component hierarchies like React DevTools, map out global and local state, and instantly see performance warnings all in one place. The tool runs entirely in the browser with no backend, uses IndexedDB for persistence, and generates actual usable React + TypeScript code from your architecture. Built to bridge the gap between theory and real frontend thinking.',
+    caseStudy: {
+      problem:
+        'Practicing frontend system design on static whiteboards makes it hard to spot prop drilling, state boundaries, or performance bottlenecks.',
+      built:
+        'An interactive drag-and-drop component tree builder with Zustand state mapping, prop-drilling detection, simulated scoring, IndexedDB saving, and React + TypeScript code generation.',
+      challenge:
+        'Keeping complex nested tree reordering, live analysis, and code generation responsive without any backend. Solved with normalized Zustand state, @dnd-kit, and local IndexedDB persistence.',
+      result:
+        'Developers can design, simulate, export/import JSON, and practice with built-in Swiggy, Netflix, and Chat App templates right in the browser.',
+    },
     gallery: [
       '/projects/fsdp_1.png',
       '/projects/fsdp_2.png',
       '/projects/fsdp_3.png',
     ],
-  },
-  {
-    id: 4,
-    title: 'Snack Spire',
-    category: 'Food',
-    description:
-      'Snack Spire is a food discovery web application built using React.js, where I implemented and showcased almost every major React concept. The project focuses on providing a smooth user experience for browsing restaurants, exploring menus, and managing interactions, while maintaining scalable code architecture.',
-    image: '/projects/snack_spire.png',
-    techStack: ['React.js', 'JavaScript', 'CSS', 'HTML'],
-    liveUrl: 'https://snack-spire.vercel.app/',
-    githubUrl: 'https://github.com/mihirzalavadiya/first-hello-world',
-    keyFeatures: [
-      'Interactive Food Menu',
-      'Cart State Management',
-      'Responsive Grid Layout',
-      'Fast Loading Speed',
-    ],
-    overview:
-      'Snack Spire was built to master the fundamentals of React.js. The main challenge was to create a smooth, lag-free food ordering interface without using complex state management libraries like Redux initially. I focused on prop-drilling and Context API to manage the cart state efficiently. The result is a lightning-fast application that offers a seamless user experience across all devices.',
   },
   {
     id: 5,
@@ -204,6 +214,16 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ],
     overview:
       'DevToolBox is built as a local-first developer productivity platform focused on speed, reliability, and minimalism. It removes the need for multiple external tools by consolidating essential debugging and formatting utilities into a single workspace. The system follows a modular architecture, allowing new tools to be added seamlessly while maintaining high performance and a consistent user experience.',
+    caseStudy: {
+      problem:
+        'Developers constantly switch between ad-heavy online sites for basic tasks like JSON formatting, JWT decoding, regex checks, and API requests.',
+      built:
+        'A local-first Next.js workspace consolidating JSON, JWT, API testing, Regex, Base64, UUID utilities, and a persistent snippet vault with Monaco Editor.',
+      challenge:
+        'Delivering VS Code–grade editing without sending sensitive tokens or payloads to third-party servers. Solved with client-side execution, modular tool routing, and local browser persistence.',
+      result:
+        'One fast, distraction-free dark/light developer suite with keyboard-friendly workflows and zero external data dependencies.',
+    },
     gallery: [
       '/projects/dev_toolbox_1.png',
       '/projects/dev_toolbox_2.png',
@@ -259,6 +279,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     techStack: ['React', 'TypeScript', 'TailwindCSS', 'Vite', 'Chrome API'],
     liveUrl:
       'https://github.com/mihirzalavadiya/cart-saver-extention/blob/main/README.md',
+    liveLabel: 'Installation Guide',
     githubUrl: 'https://github.com/mihirzalavadiya/cart-saver-extention',
     keyFeatures: [
       'Universal Scraping (Amazon, Flipkart, Myntra, etc.)',
@@ -268,7 +289,17 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'One-click direct access to product pages',
     ],
     overview:
-      'Cart Saver was built to solve the fragmented shopping experience by unifying wishlists from multiple e-commerce platforms. It utilizes a robust hybrid scraping engine that switches between CSS selectors and JSON-LD structured data to ensure accurate price and image detection. The project leverages React for a dynamic UI and Chrome Storage/Zustand for persistent data management, handling real-time DOM manipulation efficiently.',
+      'Cart Saver was built to solve the fragmented shopping experience by unifying wishlists from multiple e-commerce platforms. It utilizes a robust hybrid scraping engine that switches between CSS selectors, JSON-LD structured data, and Open Graph metadata to ensure accurate price and image detection. The project leverages React for a clean UI and Zustand with local persistence for saved items, running only on the active tab when opened.',
+    caseStudy: {
+      problem:
+        'Shoppers lose track of products saved across separate wishlists on Amazon, Flipkart, Myntra, and other stores.',
+      built:
+        'A Manifest V3 Chrome extension using activeTab + scripting permissions that saves product titles, formatted prices, images, and store badges into one local wishlist.',
+      challenge:
+        'E-commerce sites change DOM classes often and strict store reviews flag broad host permissions. Solved with a hybrid scraper (store selectors → JSON-LD/@graph → Open Graph → visual ₹ fallback) injected only when the popup opens.',
+      result:
+        'Zero broad <all_urls> permission warnings, consistent card layout across stores, and instant one-click access back to every saved product.',
+    },
     gallery: ['/projects/cart_saver_1.png', '/projects/cart_saver_2.png'],
   },
 ];
